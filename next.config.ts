@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/case-studies/wiocc-34-floor-it-elv-deployment",
+        destination: "/case-studies/customer-vi-34-floor-it-elv-deployment",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/wiocc-2nd-floor-elv-deployment",
+        destination: "/case-studies/customer-vi-2nd-floor-elv-deployment",
+        permanent: true,
+      },
+      {
         source: "/data-cabling",
         destination: "/services/structured-lan-cabling",
         permanent: true,

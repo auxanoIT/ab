@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CaseStudyCard } from "@/components/sections/case-study-card";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
-import { getCaseStudyMedia } from "@/lib/case-study-media";
+import { getCaseStudyMedia, getCaseStudyImageStyle } from "@/lib/case-study-media";
 import {
   getCaseStudyBySlug,
   getCaseStudySlugs,
@@ -80,11 +81,18 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const related = allCaseStudies
     .filter((item) => item.slug !== caseStudy.slug)
+    .sort((a, b) => {
+      const score = (item: CaseStudy) => (item.client === caseStudy.client ? 3 : 0) +
+        (item.industry === caseStudy.industry ? 2 : 0) +
+        (item.relatedServices ?? []).filter((service) => caseStudy.relatedServices?.includes(service)).length;
+      return score(b) - score(a);
+    })
     .slice(0, 2);
   const media = getCaseStudyMedia(caseStudy);
   const metrics = caseStudy.metrics ?? [];
   const solutionSteps = caseStudy.solution ?? [];
   const relatedServices = caseStudy.relatedServices ?? [];
+  const detail = caseStudy.detail;
 
   return (
     <>
@@ -132,7 +140,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <section className="overflow-hidden bg-[var(--color-ink)] text-white">
         <Container className="grid min-h-[640px] items-center gap-12 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
           <div className="relative z-10">
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.04] sm:text-3xl">
+            <Link href="/case-studies" className="text-sm text-white/70 underline underline-offset-4">Case studies</Link>
+            <h1 className="mt-5 text-3xl font-semibold leading-[1.12] sm:text-4xl lg:text-5xl">
               {caseStudy.title}
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-8 text-white/72 sm:text-lg">
@@ -149,20 +158,21 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </ButtonLink>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/8 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
+          <figure className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/8 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
             <div className="relative aspect-[16/10]">
               <Image
                 src={media.src}
                 alt={media.alt}
                 fill
                 priority
-                quality={56}
+                quality={75}
                 sizes="(min-width: 1024px) 52vw, 100vw"
                 className="object-cover object-center"
+                style={getCaseStudyImageStyle(caseStudy.slug)}
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,32,0.04),rgba(11,18,32,0.72))]" />
             </div>
-          </div>
+          </figure>
         </Container>
       </section>
 
@@ -178,6 +188,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   ["Client", caseStudy.client],
                   ["Industry", caseStudy.industry],
                   ["Location", caseStudy.location],
+                  ["Project period", detail?.period],
                 ].map(([label, value]) =>
                   value ? (
                     <div key={label}>
@@ -191,29 +202,54 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   ) : null,
                 )}
               </dl>
+              <nav aria-label="Inside this case study" className="mt-8 border-t border-black/10 pt-6">
+                <p className="text-xs font-semibold uppercase tracking-wider">Inside the project</p>
+                <ul className="mt-4 space-y-3 text-sm text-[var(--color-muted)]">
+                  {[
+                    ...(detail ? [["overview", "Project overview"], ["scope", "Technical scope"]] : []),
+                    ["requirement", "The requirement"], ["delivery", "How we delivered"], ["outcomes", "The delivered outcome"],
+                  ].map(([id, label]) => <li key={id}><a href={`#${id}`} className="hover:text-[#ED6B37] underline-offset-4 hover:underline">{label}</a></li>)}
+                </ul>
+              </nav>
             </div>
           </aside>
 
           <div className="grid gap-14">
-            <section>
+            {detail ? <section id="overview" className="scroll-mt-28">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ED6B37]">Project overview</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">The project in context</h2>
+              {(detail.overview ?? []).map((paragraph) => <p key={paragraph} className="mt-5 text-base leading-8 text-[var(--color-muted)]">{paragraph}</p>)}
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {metrics.map((metric) => <div key={metric.label} className="rounded-2xl bg-[var(--color-cloud)] p-5"><p className="text-2xl font-semibold">{metric.value}</p><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{metric.label}</p></div>)}
+              </div>
+            </section> : null}
+            <section id="requirement" className="scroll-mt-28">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ED6B37]">
                 Challenge
               </p>
               <h2 className="mt-4 text-4xl font-semibold leading-tight text-[var(--color-ink)]">
-                The operating gap that needed attention
+                What the client needed
               </h2>
               <p className="mt-5 text-base leading-8 text-[var(--color-muted)]">
                 {caseStudy.challenge}
               </p>
             </section>
 
-            <section>
+            {detail ? <section id="scope" className="scroll-mt-28">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ED6B37]">Technical scope</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">What the installation included</h2>
+              <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
+                {(detail.scope ?? []).map((item, index) => <div key={item.title} className="grid gap-3 py-6 sm:grid-cols-[2rem_1fr]"><span className="text-sm font-semibold text-[#ED6B37]">{String(index + 1).padStart(2, "0")}</span><div><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-3 text-base leading-8 text-[var(--color-muted)]">{item.description}</p></div></div>)}
+              </div>
+            </section> : null}
+            <section id="delivery" className="scroll-mt-28">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ED6B37]">
                 Auxano Response
               </p>
               <h2 className="mt-4 text-4xl font-semibold leading-tight text-[var(--color-ink)]">
-                A structured rollout from assessment to handover
+                How the solution came together
               </h2>
+              {detail?.delivery?.map((paragraph) => <p key={paragraph} className="mt-5 text-base leading-8 text-[var(--color-muted)]">{paragraph}</p>)}
               <div className="mt-7 grid gap-4">
                 {solutionSteps.length ? (
                   solutionSteps.map((item, index) => (
@@ -239,7 +275,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </div>
             </section>
 
-            <section className="rounded-[1.5rem] bg-[var(--color-ink)] p-7 text-white sm:p-9">
+            <section id="outcomes" className="scroll-mt-28 rounded-[1.5rem] bg-[var(--color-ink)] p-7 text-white sm:p-9">
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-6 w-6 text-[var(--color-cyan)]" />
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-cyan)]">
@@ -247,12 +283,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 </p>
               </div>
               <h2 className="mt-5 text-4xl font-semibold leading-tight">
-                What changed after the project
+                The delivered outcome
               </h2>
               <p className="mt-5 text-base leading-8 text-white/72">
                 {caseStudy.result}
               </p>
-              {metrics.length ? (
+              {detail ? <><ul className="mt-6 space-y-4">{(detail.outcomes ?? []).map((outcome) => <li key={outcome} className="flex gap-3 text-sm leading-7 text-white/80"><CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--color-cyan)]" />{outcome}</li>)}</ul><p className="mt-7 border-t border-white/15 pt-5 text-xs leading-6 text-white/60">{detail.evidenceNote}</p></> : null}
+              {!detail && metrics.length ? (
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                   {metrics.slice(0, 3).map((metric) => (
                     <div

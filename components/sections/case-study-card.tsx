@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness, MapPin } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/button-link";
-import { getCaseStudyMedia } from "@/lib/case-study-media";
+import { getCaseStudyMedia, getCaseStudyImageStyle } from "@/lib/case-study-media";
 import type { CaseStudy } from "@/lib/types";
 
 type CaseStudyCardProps = {
@@ -30,6 +30,7 @@ export function CaseStudyCard({
               : "(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
           }
           className="object-cover transition duration-500 group-hover:scale-105"
+          style={getCaseStudyImageStyle(caseStudy.slug)}
         />
       </div>
       <div className="flex h-full flex-col p-6">

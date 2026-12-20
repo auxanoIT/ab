@@ -723,6 +723,21 @@ const caseStudy = defineType({
     defineField({ name: "summary", title: "Summary", type: "text" }),
     defineField({ name: "challenge", title: "Challenge", type: "text" }),
     defineField({
+      name: "detail", title: "Detailed Project Story", type: "object",
+      fields: [
+        defineField({ name: "period", title: "Project Period", type: "string" }),
+        defineField({ name: "overview", title: "Overview Paragraphs", type: "array", of: [defineArrayMember({ type: "text" })] }),
+        defineField({ name: "scope", title: "Technical Scope", type: "array", of: [defineArrayMember({ type: "object", fields: [
+          defineField({ name: "title", title: "System / Workstream", type: "string" }),
+          defineField({ name: "description", title: "Scope Description", type: "text" }),
+        ] })] }),
+        defineField({ name: "delivery", title: "Delivery Paragraphs", type: "array", of: [defineArrayMember({ type: "text" })] }),
+        defineField({ name: "outcomes", title: "Delivered Outcomes", type: "array", of: [defineArrayMember({ type: "text" })] }),
+        defineField({ name: "evidenceNote", title: "Scope and Measurement Note", type: "text" }),
+        defineField({ name: "imageAlt", title: "Image Alt Text", type: "string", description: "Describe the systems visible in the image for accessibility." }),
+      ],
+    }),
+    defineField({
       name: "solution",
       title: "Solution",
       type: "array",

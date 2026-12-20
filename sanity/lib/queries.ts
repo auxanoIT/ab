@@ -112,6 +112,7 @@ export const caseStudiesQuery = groq`
     result,
     metrics,
     relatedServices,
+    detail,
     "slug": slug.current
   }
 `;
@@ -138,6 +139,7 @@ export const caseStudyQuery = groq`
     result,
     metrics,
     relatedServices,
+    detail,
     "slug": slug.current
   }
 `;

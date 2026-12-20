@@ -170,7 +170,7 @@ export const industryProfiles: IndustryProfile[] = [
       "Distribution yards and industrial compounds",
       "Multi-bay logistics facilities",
     ],
-    relatedCaseStudySlug: "wiocc-34-floor-it-elv-deployment",
+    relatedCaseStudySlug: "customer-vi-34-floor-it-elv-deployment",
     ctaLabel: "Book a Warehouse Infrastructure Consultation",
   }),
   buildIndustry({

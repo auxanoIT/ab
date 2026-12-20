@@ -9,6 +9,7 @@ import type {
   SiteSettings,
   Testimonial,
 } from "@/lib/types";
+import { caseStudyDetails } from "@/data/case-study-details";
 
 export { services, solutionCategories } from "@/data/solution-catalog";
 export { industryProfiles } from "@/data/industry-catalog";
@@ -45,7 +46,7 @@ export const navigation: NavItem[] = [
   { label: "About", href: "/about", kind: "link" },
 ];
 
-export const caseStudies: CaseStudy[] = [
+const caseStudyRecords: CaseStudy[] = [
   {
     slug: "cihp-headquarters-elv-infrastructure-abuja",
     title: "Standards-Compliant ELV Infrastructure for CIHP Headquarters",
@@ -119,23 +120,23 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: "wiocc-34-floor-it-elv-deployment",
-    title: "Two-Floor Enterprise IT and ELV Deployment for WIOCC",
-    client: "WIOCC",
+    slug: "customer-vi-34-floor-it-elv-deployment",
+    title: "Two-Floor Enterprise IT and ELV Deployment for a Customer in VI",
+    client: "A customer in VI",
     industry: "Telecommunications",
     location: "Victoria Island, Lagos",
     summary:
-      "Auxano delivered a full IT and ELV infrastructure deployment for WIOCC's 3rd and 4th floor expansion, integrating enterprise networking, fiber uplinks, wireless access, biometric access control, surveillance, grounding, rack organization, testing, and documentation.",
+      "Auxano delivered a full IT and ELV infrastructure deployment for the customer's 3rd and 4th floor expansion, integrating enterprise networking, fiber uplinks, wireless access, biometric access control, surveillance, grounding, rack organization, testing, and documentation.",
     challenge:
-      "WIOCC needed a high-performance, secure, and scalable technology environment for mission-critical operations across two new office floors while maintaining clean integration with existing infrastructure.",
+      "The customer needed a high-performance, secure, and scalable technology environment for mission-critical operations across two new office floors while maintaining clean integration with existing infrastructure.",
     solution: [
       "Installed structured LAN cabling, fiber uplinks, managed switches, wireless access points, rack power distribution, and full patching and labeling.",
       "Deployed multi-door biometric access control and surveillance systems to strengthen security across the expanded floors.",
       "Completed 4th-floor uplink cabling, civil works, rack organization, dedicated earthing and grounding, system testing, and documentation.",
-      "Integrated the new environment with WIOCC's existing infrastructure to preserve operational continuity and future scalability.",
+      "Integrated the new environment with the customer's existing infrastructure to preserve operational continuity and future scalability.",
     ],
     result:
-      "WIOCC gained a secure, scalable, and high-performance technology foundation across the 3rd and 4th floors, ready to support high-availability operations and long-term expansion.",
+      "The customer gained a secure, scalable, and high-performance technology foundation across the 3rd and 4th floors, ready to support high-availability operations and long-term expansion.",
     metrics: [
       { value: "2 floors", label: "3rd and 4th floor expansion" },
       { value: "5 months", label: "July to November 2025 rollout" },
@@ -149,8 +150,8 @@ export const caseStudies: CaseStudy[] = [
       "data-centre-services",
     ],
     image: {
-      src: "/image/case-studies/wiocc-34-floor-it-elv-deployment-photo.webp",
-      alt: "Two-floor WIOCC IT and ELV deployment with network rack access control CCTV and safety systems",
+      src: "/image/case-studies/customer-vi-34-floor-it-elv-deployment-photo.webp",
+      alt: "Network racks and biometric access control beside a security monitoring room",
     },
   },
   {
@@ -174,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "2 months", label: "December 2024 to January 2025" },
       { value: "10+", label: "Systems relocated and recommissioned" },
-      { value: "0 compromise", label: "Performance and readiness objective" },
+      { value: "Ikeja", label: "New STEM Hub location" },
     ],
     relatedServices: [
       "computer-installation-setup",
@@ -190,15 +191,15 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: "wiocc-2nd-floor-elv-deployment",
-    title: "Mission-Critical ELV Infrastructure for WIOCC 2nd Floor",
-    client: "WIOCC",
+    slug: "customer-vi-2nd-floor-elv-deployment",
+    title: "Second-Floor ELV Infrastructure for a Customer in VI",
+    client: "A customer in VI",
     industry: "Telecommunications",
     location: "Victoria Island, Lagos",
     summary:
-      "Auxano deployed a complete ELV environment for WIOCC's 2nd floor, covering surveillance, network and wireless infrastructure, biometric access control, addressable fire alarm, FM200 server room suppression, earthing, lightning protection, rack organization, patching, labeling, and documentation.",
+      "Auxano deployed a complete ELV environment for the customer's 2nd floor, covering surveillance, network and wireless infrastructure, biometric access control, addressable fire alarm, FM200 server room suppression, earthing, lightning protection, rack organization, patching, labeling, and documentation.",
     challenge:
-      "WIOCC required a secure and high-performance ELV foundation for a mission-critical telecommunications office, with networking, physical security, fire protection, and electrical safety delivered as one maintainable infrastructure layer.",
+      "The customer required a secure and high-performance ELV foundation for a mission-critical telecommunications office, with networking, physical security, fire protection, and electrical safety delivered as one maintainable infrastructure layer.",
     solution: [
       "Installed surveillance, network, wireless, and biometric access control systems using enterprise-grade equipment and structured cabling.",
       "Deployed an addressable fire alarm system and FM200 server room suppression capability for life-safety and equipment protection.",
@@ -206,7 +207,7 @@ export const caseStudies: CaseStudy[] = [
       "Completed rack organization, patching, labeling, civil works, commissioning, and documentation for long-term maintainability.",
     ],
     result:
-      "WIOCC received an integrated ELV platform that strengthens operational efficiency, physical security, fire protection, electrical safety, and future scalability for a high-availability office environment.",
+      "The customer received an integrated ELV platform that strengthens operational efficiency, physical security, fire protection, electrical safety, and future scalability for a high-availability office environment.",
     metrics: [
       { value: "3 months", label: "September to November 2024 rollout" },
       { value: "6 systems", label: "Integrated ELV domains" },
@@ -220,8 +221,8 @@ export const caseStudies: CaseStudy[] = [
       "data-centre-services",
     ],
     image: {
-      src: "/image/case-studies/wiocc-2nd-floor-elv-deployment-photo.webp",
-      alt: "Fire alarm and safety layer for WIOCC 2nd floor ELV deployment",
+      src: "/image/case-studies/customer-vi-2nd-floor-elv-deployment-photo.webp",
+      alt: "Network rack, CCTV, access control and fire alarm equipment",
     },
   },
   {
@@ -332,6 +333,11 @@ export const caseStudies: CaseStudy[] = [
     },
   },
 ];
+
+export const caseStudies: CaseStudy[] = caseStudyRecords.map((study) => ({
+  ...study,
+  detail: caseStudyDetails[study.slug],
+}));
 
 export const blogPosts: BlogPost[] = [
   {

@@ -168,6 +168,17 @@ export type CaseStudy = {
   metrics: Metric[];
   relatedServices: string[];
   image?: ServiceNavMedia;
+  detail?: CaseStudyDetail;
+};
+
+export type CaseStudyDetail = {
+  period: string;
+  overview: string[];
+  scope: { title: string; description: string }[];
+  delivery: string[];
+  outcomes: string[];
+  evidenceNote: string;
+  imageAlt: string;
 };
 
 export type BlogPost = {

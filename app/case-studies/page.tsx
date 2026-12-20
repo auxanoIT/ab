@@ -58,7 +58,7 @@ export default async function CaseStudiesPage() {
             <div className="relative aspect-[16/10]">
               <Image
                 src="/image/case-studies/enterprise-elv-integrated-hero-photo.webp"
-                alt="Integrated enterprise ELV infrastructure used for case study delivery proof"
+                alt="Enterprise network racks and ELV infrastructure"
                 fill
                 priority
                 quality={56}
